@@ -1,0 +1,1276 @@
+const defaultQuestions = [
+  // --- 1-20: TEZLIK CHEKLOVLARI VA HARAKATLANISH ---
+  {
+    id: 1,
+    topic: "YHQ — Tezlik cheklovlari",
+    q: "Toshkent va Nukus shaharlarida, shuningdek viloyat va tuman markazlarida ruxsat etilgan eng yuqori tezlik qancha?",
+    options: ["50 km/soat", "60 km/soat", "70 km/soat", "80 km/soat"],
+    correct: 1,
+    exp: "Shaharlar, viloyat va tuman markazlarida eng yuqori tezlik 60 km/soat.",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#fff" stroke="#dc2626" stroke-width="8"/><text x="40" y="47" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">60</text></svg>`
+  },
+  {
+    id: 2,
+    topic: "YHQ — Tezlik cheklovlari",
+    q: "Turar joy zonalarida (hovlilar va ko‘p qavatli uylar oralig‘ida) ruxsat etilgan eng yuqori tezlik necha km/soat?",
+    options: ["10 km/soat", "20 km/soat", "30 km/soat", "40 km/soat"],
+    correct: 1,
+    exp: "Turar joy zonalarida ruxsat etilgan eng yuqori tezlik 20 km/soat.",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#fff" stroke="#dc2626" stroke-width="8"/><text x="40" y="47" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">20</text></svg>`
+  },
+  {
+    id: 3,
+    topic: "YHQ — Tezlik cheklovlari",
+    q: "Aholi punktlaridan tashqarida yengil avtomobillar uchun ruxsat etilgan eng yuqori tezlik qancha?",
+    options: ["80 km/soat", "90 km/soat", "100 km/soat", "110 km/soat"],
+    correct: 2,
+    exp: "Aholi punktlaridan tashqarida yengil avtomobillar uchun maksimal tezlik 100 km/soat.",
+    signSvg: null
+  },
+  {
+    id: 4,
+    topic: "YHQ — Tezlik cheklovlari",
+    q: "Aholi punktlaridan tashqarida mototsikllar uchun ruxsat etilgan eng yuqori tezlik qancha?",
+    options: ["60 km/soat", "70 km/soat", "80 km/soat", "90 km/soat"],
+    correct: 2,
+    exp: "Aholi punktlaridan tashqarida mototsikllarga 80 km/soatgacha tezlikda harakatlanish mumkin.",
+    signSvg: null
+  },
+  {
+    id: 5,
+    topic: "YHQ — Tezlik cheklovlari",
+    q: "Aholi punktlaridan tashqarida ruxsat etilgan to‘liq vazni 3,5 tonnadan ortiq bo‘lmagan yuk avtomobillari uchun eng yuqori tezlik qancha?",
+    options: ["70 km/soat", "80 km/soat", "90 km/soat", "100 km/soat"],
+    correct: 1,
+    exp: "3,5 tonnagacha bo‘lgan yuk avtomobillari aholi punktlaridan tashqarida 80 km/soatgacha tezlikda yurishi mumkin.",
+    signSvg: null
+  },
+  {
+    id: 6,
+    topic: "YHQ — Tezlik cheklovlari",
+    q: "Aholi punktlaridan tashqarida tirkamali yengil avtomobillar uchun ruxsat etilgan eng yuqori tezlik necha km/soat?",
+    options: ["60 km/soat", "70 km/soat", "80 km/soat", "90 km/soat"],
+    correct: 1,
+    exp: "Tirkamali yengil avtomobillar aholi punktlaridan tashqarida 70 km/soatdan oshmasligi kerak.",
+    signSvg: null
+  },
+  {
+    id: 7,
+    topic: "YHQ — Tezlik cheklovlari",
+    q: "Avtomagistrallarda yengil avtomobillar uchun ruxsat etilgan eng yuqori tezlik qancha?",
+    options: ["90 km/soat", "100 km/soat", "110 km/soat", "120 km/soat"],
+    correct: 2,
+    exp: "Avtomagistrallarda yengil avtomobillar uchun eng yuqori tezlik 110 km/soat.",
+    signSvg: null
+  },
+  {
+    id: 8,
+    topic: "YHQ — Tezlik cheklovlari",
+    q: "Ko‘rinish cheklangan sharoitda (masalan, kuchli tuman yoki yomg‘ir) haydovchi tezlikni qanday tanlashi kerak?",
+    options: [
+      "Yo‘ldagi eng yuqori ruxsat etilgan tezlikda yurishi kerak",
+      "Ko‘rinish masofasida transportni xavfsiz to‘xtata oladigan tezlikni tanlashi kerak",
+      "Faqat chap qatorda tezroq yurishi kerak",
+      "Tezlikni o‘zgartirmaydi"
+    ],
+    correct: 1,
+    exp: "Haydovchi tezlikni yo‘l va ob-havo sharoitiga, xususan ko‘rinish masofasiga moslab tanlashi shart.",
+    signSvg: null
+  },
+  {
+    id: 9,
+    topic: "YHQ — Tezlik cheklovlari",
+    q: "Haydovchilik staji 2 yildan kam bo‘lgan shaxslarga qanday tezlik cheklovi qo‘llaniladi?",
+    options: [
+      "50 km/soatdan oshmasligi kerak",
+      "70 km/soatdan oshmasligi kerak",
+      "80 km/soatdan oshmasligi kerak",
+      "Cheklov yo‘q"
+    ],
+    correct: 1,
+    exp: "Haydovchilik staji 2 yildan kam bo‘lgan haydovchilarga 70 km/soatdan yuqori tezlikda harakatlanish taqiqlanadi.",
+    signSvg: null
+  },
+  {
+    id: 10,
+    topic: "YHQ — Tezlik cheklovlari",
+    q: "Turar joy zonasidan chiqayotgan transport vositasi kimlarga yo‘l berishi shart?",
+    options: [
+      "Faqat yuk mashinalariga",
+      "Boshqa yo‘l harakati qatnashchilariga",
+      "Faqat velosipedchilarga",
+      "Hech kimga"
+    ],
+    correct: 1,
+    exp: "Turar joy zonasidan chiqishda haydovchi boshqa barcha yo‘l harakati qatnashchilariga yo‘l berishi kerak.",
+    signSvg: null
+  },
+  {
+    id: 11,
+    topic: "YHQ — Harakatlanish tartibi",
+    q: "O‘zbekiston Respublikasi yo‘llarida transport vositalarining harakatlanish tartibi qanday?",
+    options: ["Chap tomonlama", "O‘ng tomonlama", "O‘rta chiziq bo‘ylab", "Ixtiyoriy"],
+    correct: 1,
+    exp: "O‘zbekistonda transport vositalari o‘ng tomonlama harakatlanadi.",
+    signSvg: null
+  },
+  {
+    id: 12,
+    topic: "YHQ — Harakatlanish tartibi",
+    q: "Harakatlanishni boshlash yoki qayta boshlashdan oldin haydovchi nima qilishi shart?",
+    options: [
+      "Ovozli signal berishi",
+      "Burilish ko‘rsatkichini yoqishi va xavfsizlikka ishonch hosil qilishi",
+      "Uzoqni yorituvchi chiroqni yoqishi",
+      "Avariya ishorasi bilan chiqishi"
+    ],
+    correct: 1,
+    exp: "Harakatni boshlashda tegishli burilish ko‘rsatkichini yoqib, boshqalarga xavf tug‘dirmasligiga ishonch hosil qilish kerak.",
+    signSvg: null
+  },
+  {
+    id: 13,
+    topic: "YHQ — Harakatlanish tartibi",
+    q: "Qatorni o‘zgartirishda haydovchi qaysi qoidaga amal qilishi kerak?",
+    options: [
+      "Yon tomondan harakatlanayotgan transportga yo‘l berishi",
+      "Faqat orqani ko‘rish oynasiga qaramasdan o‘tishi",
+      "Faqat tezlikni oshirishi",
+      "Signal bermasdan burilishi"
+    ],
+    correct: 0,
+    exp: "Qatorni o‘zgartirayotgan haydovchi o‘zi o‘tayotgan yo‘nalishda harakatlanayotgan transportga yo‘l berishi shart.",
+    signSvg: null
+  },
+  {
+    id: 14,
+    topic: "YHQ — Harakatlanish tartibi",
+    q: "Bir xil yo‘nalishda harakatlanish uchun uch va undan ortiq tasmasi bo‘lgan yo‘lda eng chap chetki tasmaga chiqish qachon taqiqlanadi?",
+    options: [
+      "Kunduz kuni",
+      "Qarama-qarshi yo‘nalishda harakatlanish uchun bo‘lganda yoki tirbandlikda boshqa qoidalar buzilganda",
+      "Yuk avtomobillari uchun har doim cheklangan holatlarda",
+      "Faqat yomg‘irda"
+    ],
+    correct: 2,
+    exp: "Ruxsat etilgan to‘liq vazni 3,5 tonnadan ortiq yuk avtomobillariga bunday yo‘llarda eng chap tasmaga chiqish taqiqlanadi.",
+    signSvg: null
+  },
+  {
+    id: 15,
+    topic: "YHQ — Harakatlanish tartibi",
+    q: "Orqaga harakatlanish qanday bajarilishi kerak?",
+    options: [
+      "Boshqalarga xalaqit bermasdan, zarurat bo‘lsa boshqalar yordamida",
+      "Faqat chorrahada",
+      "Faqat piyodalar o‘tish joyida",
+      "Faqat yuqori tezlikda"
+    ],
+    correct: 0,
+    exp: "Orqaga harakatlanish transport vositasi xavfsizligi va boshqalarga to‘sqinlik qilmaslik sharti bilan bajariladi.",
+    signSvg: null
+  },
+  {
+    id: 16,
+    topic: "YHQ — Harakatlanish tartibi",
+    q: "Qaysi joylarda orqaga harakatlanish taqiqlanadi?",
+    options: [
+      "Keng hovlilarda",
+      "Chorrahalarda va piyodalar o‘tish joylarida",
+      "Bo‘sh maydonlarda",
+      "Kechasi"
+    ],
+    correct: 1,
+    exp: "Chorrahalarda va piyodalar o‘tish joylarida orqaga harakatlanish taqiqlanadi.",
+    signSvg: null
+  },
+  {
+    id: 17,
+    topic: "YHQ — Harakatlanish tartibi",
+    q: "Masofa (oraliq masofa) qanday tanlanishi kerak?",
+    options: [
+      "Oldinda ketayotgan transport keskin tormoz berganda to‘qnashuvning oldini oladigan masofada",
+      "Faqat 2 metr qoldirib",
+      "Faqat 100 metr qoldirib",
+      "Standart masofa yo‘q"
+    ],
+    correct: 0,
+    exp: "Haydovchi oldindagi transport bilan xavfsiz oraliq masofani saqlashi shart.",
+    signSvg: null
+  },
+  {
+    id: 18,
+    topic: "YHQ — Harakatlanish tartibi",
+    q: "Ovozli signalni aholi punktlarida qachon berishga ruxsat etiladi?",
+    options: [
+      "Har doim burilishda",
+      "Faqat YTHning oldini olish zarur bo‘lganda",
+      "Boshqa haydovchini shoshirish uchun",
+      "Tungi vaqtda doim"
+    ],
+    correct: 1,
+    exp: "Aholi punktlarida ovozli signal faqat yo‘l-transport hodisasining oldini olish uchun beriladi.",
+    signSvg: null
+  },
+  {
+    id: 19,
+    topic: "YHQ — Harakatlanish tartibi",
+    q: "Aholi punktlaridan tashqarida boshqa transportni quvib o‘tish niyatida ekanligini bildirish uchun ovozli signal o‘rniga nima ishlatish mumkin?",
+    options: [
+      "Avariya ishorasi",
+      "Fara chiroqlarini qisqa muddat miltillatish",
+      "Orqa tuman chirog‘i",
+      "Salon chirog‘i"
+    ],
+    correct: 1,
+    exp: "Aholi punktlaridan tashqarida ovozli signal o‘rniga fara chiroqlarini miltillatish orqali ogohlantirish mumkin.",
+    signSvg: null
+  },
+  {
+    id: 20,
+    topic: "YHQ — Harakatlanish tartibi",
+    q: "Qaysi vaqtda yoki sharoitda transport vositasida tashqi yorug‘lik asboblari yoqilgan bo‘lishi kerak?",
+    options: [
+      "Faqat qor yog‘ganda",
+      "Qorong‘ida va ko‘rinish cheklangan sharoitda (shuningdek belgilangan hollarda kunduzi ham)",
+      "Faqat shahar tashqarisida",
+      "Faqat to‘xtaganda"
+    ],
+    correct: 1,
+    exp: "Qorong‘i paytda, ko‘rinish cheklangan sharoitda va qoidalarda belgilangan hollarda yorug‘lik chiroqlari yoqilgan bo‘lishi shart.",
+    signSvg: null
+  },
+
+  // --- 21-45: YO‘L BELGILARI ---
+  {
+    id: 21,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "Ushbu qizil doira ichidagi oq gorizontal chiziqli belgi qanday nomlanadi?",
+    options: ["«To‘xtash taqiqlangan»", "«Kirish taqiqlangan»", "«Quvib o‘tish taqiqlangan»", "«Asosiy yo‘l»"],
+    correct: 1,
+    exp: "Bu «Kirish taqiqlangan» belgisi bo‘lib, shu yo‘nalishda harakatlanishni taqiqlaydi.",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#dc2626"/><rect x="16" y="33" width="48" height="14" rx="2" fill="#fff"/></svg>`
+  },
+  {
+    id: 22,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "Uchi pastga qaratilgan oq-qizil uchburchak yo‘l belgisi nimani bildiradi?",
+    options: ["«Yo‘l bering»", "«Asosiy yo‘l»", "«Piyodalar o‘tish joyi»", "«Majburiy to‘xtash»"],
+    correct: 0,
+    exp: "«Yo‘l bering» belgisi kesishayotgan yo‘ldagi transportga yo‘l berish majburiyatini bildiradi.",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><polygon points="10,16 70,16 40,68" fill="#fff" stroke="#dc2626" stroke-width="7" stroke-linejoin="round"/></svg>`
+  },
+  {
+    id: 23,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "Ko‘k fonli, oq uchburchak ichida piyoda tasvirlangan belgi nimani bildiradi?",
+    options: ["«Piyodalar yurishi taqiqlangan»", "«Piyodalar o‘tish joyi»", "«Velosiped yo‘lkasi»", "«Bolalar»"],
+    correct: 1,
+    exp: "Bu belgi «Piyodalar o‘tish joyi»ni ko‘rsatadi.",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><rect x="8" y="8" width="64" height="64" rx="8" fill="#1d4ed8"/><polygon points="40,16 64,58 16,58" fill="#fff"/><circle cx="40" cy="34" r="3.5" fill="#0f172a"/><path d="M40 38 L37 46 L33 52 M40 38 L44 45 L47 52 M35 41 L45 41" stroke="#0f172a" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`
+  },
+  {
+    id: 24,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "Sariq romb shaklidagi bu belgi qanday nomlanadi?",
+    options: ["«Asosiy yo‘l»", "«Aylanma harakat»", "«Xavfli burilish»", "«Bir tomonlama harakat»"],
+    correct: 0,
+    exp: "Romb shaklidagi bu belgi «Asosiy yo‘l»ni bildiradi.",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><polygon points="40,8 72,40 40,72 8,40" fill="#facc15" stroke="#0f172a" stroke-width="4"/><polygon points="40,15 65,40 40,65 15,40" fill="none" stroke="#fff" stroke-width="3"/></svg>`
+  },
+  {
+    id: 25,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "Ko‘k doira ichidagi oq o‘ngga strelka nimani bildiradi?",
+    options: ["«Faqat o‘ngga harakatlanish»", "«O‘ngga burilish taqiqlangan»", "«Aylanma harakat»", "«To‘xtash taqiqlangan»"],
+    correct: 0,
+    exp: "Buyuruvchi belgi: faqat o‘ngga harakatlanishga ruxsat etiladi.",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#1d4ed8"/><path d="M22 40 H52 M43 29 L55 40 L43 51" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  },
+  {
+    id: 26,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "Ko‘k doira ichidagi oq chapga strelka nimani bildiradi?",
+    options: ["«Faqat chapga harakatlanish»", "«Chapga burilish taqiqlangan»", "«Qayrilib olish taqiqlangan»", "«Bir tomonlama yo‘l»"],
+    correct: 0,
+    exp: "Buyuruvchi belgi: faqat chapga harakatlanishni bildiradi.",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#1d4ed8"/><path d="M58 40 H28 M37 29 L25 40 L37 51" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  },
+  {
+    id: 27,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "Ko‘k doira ichidagi oq to‘g‘riga strelka nimani bildiradi?",
+    options: ["«Faqat to‘g‘riga harakatlanish»", "«To‘g‘riga yurish taqiqlangan»", "«Asosiy yo‘l»", "«Quvib o‘tish mumkin»"],
+    correct: 0,
+    exp: "Faqat to‘g‘riga harakatlanishni bildiruvchi buyuruvchi belgi.",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#1d4ed8"/><path d="M40 58 V28 M29 37 L40 25 L51 37" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  },
+  {
+    id: 28,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "Aylanma harakatni bildiruvchi ko‘k doiradagi uchta aylana strelkali belgi qaysi guruhga kiradi?",
+    options: ["Ogohlantiruvchi belgilar", "Buyuruvchi belgilar", "Axborot-ko‘rsatkich belgilari", "Servis belgilari"],
+    correct: 1,
+    exp: "«Aylanma harakat» buyuruvchi belgilar guruhiga kiradi.",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#1d4ed8"/><path d="M24 42 A16 16 0 1 1 40 58" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><polygon points="36,52 46,58 36,64" fill="#fff"/></svg>`
+  },
+  {
+    id: 29,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "Qizil doira ichidagi ko‘k fon va bitta qiya qizil chiziqli belgi nimani bildiradi?",
+    options: ["«To‘xtab turish taqiqlangan»", "«Kirish taqiqlangan»", "«Quvib o‘tish taqiqlangan»", "«Cheklangan zona»"],
+    correct: 0,
+    exp: "Bitta qiya qizil chiziqli belgi «To‘xtab turish taqiqlangan»ni bildiradi (to‘xtashga ruxsat bor).",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#1d4ed8" stroke="#dc2626" stroke-width="7"/><line x1="18" y1="62" x2="62" y2="18" stroke="#dc2626" stroke-width="7"/></svg>`
+  },
+  {
+    id: 30,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "Qizil doira ichidagi ko‘k fon va ikkita o‘zaro kesishgan qizil chiziqli belgi nimani bildiradi?",
+    options: ["«To‘xtash taqiqlangan»", "«Kirish taqiqlangan»", "«Past tezlik»", "«Velosiped yo‘li»"],
+    correct: 0,
+    exp: "Xochsimon qizil chiziqli bu belgi «To‘xtash taqiqlangan»ni bildiradi.",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#1d4ed8" stroke="#dc2626" stroke-width="7"/><line x1="18" y1="18" x2="62" y2="62" stroke="#dc2626" stroke-width="7"/><line x1="62" y1="18" x2="18" y2="62" stroke="#dc2626" stroke-width="7"/></svg>`
+  },
+  {
+    id: 31,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "Sakkizburchak shaklidagi «STOP» belgisi nimani talab qiladi?",
+    options: [
+      "Tezlikni 40 km/soatgacha kamaytirishni",
+      "Chiziq oldida (yoki kesishma oldida) majburiy to‘xtab, yo‘l berishni",
+      "Faqat signal berib o‘tishni",
+      "Faqat tunda to‘xtashni"
+    ],
+    correct: 1,
+    exp: "«STOP» belgisi majburiy to‘xtashni bildiradi — haydovchi to‘xtab, xavfsizlikka ishonch hosil qilishi kerak.",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><polygon points="26,8 54,8 72,26 72,54 54,72 26,72 8,54 8,26" fill="#dc2626" stroke="#fff" stroke-width="3"/><text x="40" y="46" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">STOP</text></svg>`
+  },
+  {
+    id: 32,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "Oq uchburchak ichida qizil hoshiyali va markazida undov belgisi (!) bo‘lgan belgi nimani bildiradi?",
+    options: ["«Boshqa xavf-xatar»", "«Temir yo‘l kesishmasi»", "«Piyodalar o‘tish joyi»", "«Sirpanchiq yo‘l»"],
+    correct: 0,
+    exp: "Undov belgili ogohlantiruvchi belgi qoidalarda alohida belgisi bo‘lmagan xavf-xatardan ogohlantiradi.",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><polygon points="40,10 72,66 8,66" fill="#fff" stroke="#dc2626" stroke-width="7" stroke-linejoin="round"/><rect x="37" y="28" width="6" height="20" rx="2" fill="#0f172a"/><circle cx="40" cy="55" r="3.5" fill="#0f172a"/></svg>`
+  },
+  {
+    id: 33,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "Ogohlantiruvchi belgilar odatda qanday shaklda bo‘ladi?",
+    options: ["Dumaloq ko‘k", "Oq fonli, qizil hoshiyali uchburchak", "Yashil to‘rtburchak", "Qora romb"],
+    correct: 1,
+    exp: "Asosiy ogohlantiruvchi belgilar qizil hoshiyali uchburchak shaklida ishlanadi.",
+    signSvg: null
+  },
+  {
+    id: 34,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "Taqiqlovchi belgilar odatda qanday shaklda bo‘ladi?",
+    options: ["Uchburchak", "Dumaloq (qizil hoshiyali yoki qizil fonli)", "Kvadrat", "Romb"],
+    correct: 1,
+    exp: "Taqiqlovchi belgilar asosan dumaloq shaklda bo‘ladi.",
+    signSvg: null
+  },
+  {
+    id: 35,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "«60» raqamli qizil hoshiyali dumaloq belgi nimani bildiradi?",
+    options: [
+      "Kamida 60 km/soat tezlik bilan yurish kerakligini",
+      "60 km/soatdan yuqori tezlikda harakatlanish taqiqlanishini",
+      "60 metr masofada to‘xtashni",
+      "60 ta avtomobil sig‘ishini"
+    ],
+    correct: 1,
+    exp: "«Eng yuqori tezlik cheklangan» belgisi ko‘rsatilgan tezlikdan oshmaslikni talab qiladi.",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#fff" stroke="#dc2626" stroke-width="8"/><text x="40" y="47" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">60</text></svg>`
+  },
+  {
+    id: 36,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "Ko‘k doira ichida oq velosiped tasvirlangan belgi nimani bildiradi?",
+    options: ["«Velosiped yo‘lkasi»", "«Velosipedda yurish taqiqlangan»", "«Mototsikl to‘xtash joyi»", "«Xavfli burilish»"],
+    correct: 0,
+    exp: "Ko‘k doira ichidagi oq velosiped «Velosiped yo‘lkasi» buyuruvchi belgisidir.",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#1d4ed8"/><circle cx="26" cy="48" r="9" stroke="#fff" stroke-width="3.5" fill="none"/><circle cx="54" cy="48" r="9" stroke="#fff" stroke-width="3.5" fill="none"/><path d="M26 48 L36 34 L48 34 L54 48 M36 34 L33 27 H29 M48 34 L45 27" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>`
+  },
+  {
+    id: 37,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "Ko‘k kvadrat fonida oq «P» harfi tasvirlangan belgi nimani bildiradi?",
+    options: ["«To‘xtash joyi» (parkovka)", "«Pochta»", "«Politsiya»", "«Piyodalar o‘tishi»"],
+    correct: 0,
+    exp: "Ko‘k fonda oq «P» belgisi transport vositalarini qo‘yish (to‘xtash) joyini bildiradi.",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="8" fill="#1d4ed8"/><text x="40" y="51" text-anchor="middle" font-size="34" font-weight="800" fill="#fff">P</text></svg>`
+  },
+  {
+    id: 38,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "Qo‘shimcha axborot belgilari (masofa, yo‘nalish yoki vaqt ko‘rsatkichlari) qanday vazifani bajaradi?",
+    options: [
+      "Mustaqil ravishda yolg‘iz o‘zi qo‘llaniladi",
+      "O‘zi biriktirilgan asosiy belgining ta’sirini aniqlashtiradi yoki cheklaydi",
+      "Faqat svetoforni o‘chiradi",
+      "Faqat piyodalar uchun"
+    ],
+    correct: 1,
+    exp: "Qo‘shimcha axborot belgilari asosiy belgining qanday ishlashini aniqlashtiradi.",
+    signSvg: null
+  },
+  {
+    id: 39,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "Agar vaqtinchalik (ko‘chma) yo‘l belgilari va doimiy belgilarning talablari bir-biriga zid kelsa, qaysi biriga amal qilinadi?",
+    options: [
+      "Doimiy belgilarga",
+      "Vaqtinchalik belgilarga",
+      "Xohlagan bittasiga",
+      "Ikkalasiga ham amal qilinmaydi"
+    ],
+    correct: 1,
+    exp: "Vaqtinchalik yo‘l belgilari va doimiy belgilar zid kelganda vaqtinchalik belgilarga amal qilinadi.",
+    signSvg: null
+  },
+  {
+    id: 40,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "«Bir tomonlama harakatli yo‘l» belgisi qanday ma’noni beradi?",
+    options: [
+      "Butun yo‘l kengligida transport faqat bitta yo‘nalishda harakatlanishini",
+      "Faqat o‘ngga burilishni",
+      "Faqat yengil mashinalar yurishini",
+      "To‘xtash mumkin emasligini"
+    ],
+    correct: 0,
+    exp: "Bir tomonlama harakatli yo‘lda barcha tasmalar bo‘ylab harakat bitta yo‘nalishda olib boriladi.",
+    signSvg: null
+  },
+  {
+    id: 41,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "«Quvib o‘tish taqiqlangan» belgisi ta’siri qachon tugaydi?",
+    options: [
+      "Birinchi chorrahada yoki «Quvib o‘tish taqiqlangan» cheklovini bekor qiluvchi belgida",
+      "Har 100 metrda",
+      "Faqat quyosh botganda",
+      "Hech qachon tugamaydi"
+    ],
+    correct: 0,
+    exp: "Taqiqlovchi belgilar chorrahada, shuningdek tegishli bekor qiluvchi belgi o‘rnatilgan joyda tugaydi.",
+    signSvg: null
+  },
+  {
+    id: 42,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "«Bolalar» ogohlantiruvchi belgisi qaysi hududlarga yaqinlashayotganini bildiradi?",
+    options: [
+      "Maktab, bog‘cha yoki bolalar muassasasi yaqinidagi yo‘l uchastkasini",
+      "Faqat stadionni",
+      "Faqat avtoturargohni",
+      "Faqat bozorni"
+    ],
+    correct: 0,
+    exp: "«Bolalar» belgisi bolalar muassasalari yaqinida haydovchini o‘ta ehtiyotkorlikka chaqiradi.",
+    signSvg: null
+  },
+  {
+    id: 43,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "«Sirpanchiq yo‘l» belgisi o‘rnatilgan joyda haydovchi nima qilishi kerak?",
+    options: [
+      "Keskin tormoz va keskin rul harakatlaridan saqlanib, ehtiyotkorlik bilan harakatlanishi",
+      "Tezlikni maksimal darajaga chiqarishi",
+      "Chiroqlarni o‘chirishi",
+      "Faqat orqaga yurishi"
+    ],
+    correct: 0,
+    exp: "Sirpanchiq yo‘lda keskin harakatlar sirpanishga olib kelishi mumkin, shuning uchun silliq va ehtiyotkor harakatlanish kerak.",
+    signSvg: null
+  },
+  {
+    id: 44,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "«Temir yo‘l kesishmasi» ogohlantiruvchi belgilari qanday tartibda qo‘yiladi?",
+    options: [
+      "Kesishmadan oldin masofani bildiruvchi qo‘shimcha belgilar bilan birga",
+      "Faqat kesishma ichida",
+      "Faqat ko‘prik ostida",
+      "Faqat shahar markazida"
+    ],
+    correct: 0,
+    exp: "Temir yo‘l kesishmasiga yaqinlashayotganda haydovchi oldindan ogohlantiriladi va kesishma qoidalariga tayyorlanadi.",
+    signSvg: null
+  },
+  {
+    id: 45,
+    topic: "YHQ — Yo‘l belgilari",
+    q: "Servis belgilari (masalan, tibbiy yordam, yonilg‘i quyish shoxobchasi, ovqatlanish) haydovchiga nimani bildiradi?",
+    options: [
+      "Harakatni majburiy to‘xtatishni",
+      "Tegishli xizmat yoki obyekt joylashganligini",
+      "Tezlik cheklovini",
+      "Quvib o‘tish taqiqini"
+    ],
+    correct: 1,
+    exp: "Servis belgilari yo‘lda joylashgan foydali obyektlar haqida ma’lumot beradi.",
+    signSvg: null
+  },
+
+  // --- 46-65: SVETOFOR VA CHORRAHALAR ---
+  {
+    id: 46,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Svetoforning qizil ishorasi yonganda haydovchi qayerda to‘xtashi kerak?",
+    options: [
+      "Chorraha markazida",
+      "«Stop-chiziq» oldida (u bo‘lmasa, svetofor yoki kesishayotgan qatnov qismi oldida)",
+      "Piyodalar o‘tish joyining o‘rtasida",
+      "Xohlagan joyda"
+    ],
+    correct: 1,
+    exp: "Taqiqlovchi signalda stop-chiziq oldida, u bo‘lmasa svetofor yoki kesishma oldida to‘xtash shart.",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><rect x="24" y="6" width="32" height="68" rx="8" fill="#1e293b"/><circle cx="40" cy="20" r="8" fill="#ef4444"/><circle cx="40" cy="40" r="7" fill="#475569"/><circle cx="40" cy="60" r="7" fill="#475569"/></svg>`
+  },
+  {
+    id: 47,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Svetoforning sariq ishorasi nimani bildiradi?",
+    options: [
+      "Harakatlanishga erkin ruxsat",
+      "Signal almashinishini ogohlantiradi va harakatlanishni taqiqlaydi (favqulodda holatdan tashqari)",
+      "Faqat chapga burilish mumkin",
+      "Faqat piyodalarga ruxsat"
+    ],
+    correct: 1,
+    exp: "Sariq signal taqiqlovchi hisoblanadi va signal almashinayotganini bildiradi.",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><rect x="24" y="6" width="32" height="68" rx="8" fill="#1e293b"/><circle cx="40" cy="20" r="7" fill="#475569"/><circle cx="40" cy="40" r="8" fill="#eab308"/><circle cx="40" cy="60" r="7" fill="#475569"/></svg>`
+  },
+  {
+    id: 48,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Svetoforning miltillovchi yashil signali nimani bildiradi?",
+    options: [
+      "Darhol to‘xtash shart",
+      "Harakatlanishga ruxsat beradi, lekin vaqt tugayotgani va sariq chiroq yonishini bildiradi",
+      "Faqat orqaga yurish mumkin",
+      "Harakat taqiqlangan"
+    ],
+    correct: 1,
+    exp: "Miltillovchi yashil signal ruxsat beradi va tez orada taqiqlovchi signal yonishidan ogohlantiradi.",
+    signSvg: `<svg width="68" height="68" viewBox="0 0 80 80"><rect x="24" y="6" width="32" height="68" rx="8" fill="#1e293b"/><circle cx="40" cy="20" r="7" fill="#475569"/><circle cx="40" cy="40" r="7" fill="#475569"/><circle cx="40" cy="60" r="8" fill="#22c55e"/></svg>`
+  },
+  {
+    id: 49,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Svetoforning qo‘shimcha seksiyasidagi strelka o‘chirilgan bo‘lsa, o‘sha yo‘nalishda harakatlanish mumkinmi?",
+    options: [
+      "Ha, agar asosiy yashil yonib turgan bo‘lsa",
+      "Yo‘q, qo‘shimcha seksiya o‘chirilgan bo‘lsa o‘sha yo‘nalishda harakat taqiqlanadi",
+      "Faqat tunda mumkin",
+      "Faqat signal berib mumkin"
+    ],
+    correct: 1,
+    exp: "Qo‘shimcha seksiyadagi strelka o‘chirilgan holda o‘sha yo‘nalishda harakatlanish taqiqlanadi.",
+    signSvg: null
+  },
+  {
+    id: 50,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Tartibga soluvchi (yo‘l-patrul xodimi) ishoralari svetofor va yo‘l belgilariga zid kelsa, nimaga amal qilinadi?",
+    options: [
+      "Svetoforga",
+      "Doimiy belgilarga",
+      "Tartibga soluvchining ishoralariga",
+      "Qaysi biri qulay bo‘lsa shunga"
+    ],
+    correct: 2,
+    exp: "Tartibga soluvchi ishoralari svetofor signallari va yo‘l belgilariga nisbatan ustun hisoblanadi.",
+    signSvg: null
+  },
+  {
+    id: 51,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Tartibga soluvchi qo‘lini yuqoriga ko‘targan bo‘lsa, bu nimani bildiradi?",
+    options: [
+      "Hamma transport vositalari uchun harakat taqiqlangan («Diqqat, to‘xtang!»)",
+      "Faqat to‘g‘riga yurish mumkin",
+      "Faqat o‘ngga burilish mumkin",
+      "Harakat erkin"
+    ],
+    correct: 0,
+    exp: "Tartibga soluvchi qo‘lini yuqoriga ko‘targanda barcha yo‘nalishlarda harakatlanish taqiqlanadi.",
+    signSvg: null
+  },
+  {
+    id: 52,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Teng ahamiyatli yo‘llar kesishgan chorrahada (svetofor va belgilar yo‘q) qaysi transportga yo‘l beriladi?",
+    options: [
+      "Chapdan kelayotgan transportga",
+      "O‘ngdan kelayotgan transportga",
+      "Faqat avtobusga",
+      "Hech kimga"
+    ],
+    correct: 1,
+    exp: "Teng ahamiyatli chorrahada haydovchi o‘ng tomondan yaqinlashayotgan transportga yo‘l berishi shart.",
+    signSvg: null
+  },
+  {
+    id: 53,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Yashil signalda chapga yoki burilib olishda haydovchi kimlarga yo‘l berishi kerak?",
+    options: [
+      "Faqat orqadan kelayotgan mashinalarga",
+      "Qarama-qarshi yo‘nalishdan to‘g‘riga yoki o‘ngga harakatlanayotgan transportga (hamda kesishayotgan piyodalarga)",
+      "Hech kimga",
+      "Faqat yuk mashinalariga"
+    ],
+    correct: 1,
+    exp: "Chapga yoki burilib olishda qarama-qarshi oqimdagi transportga va o‘tayotgan piyodalarga yo‘l beriladi.",
+    signSvg: null
+  },
+  {
+    id: 54,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Chorrahaga kirishdan oldin haydovchi nima uchun oldinda tirbandlik yo‘qligiga ishonch hosil qilishi kerak?",
+    options: [
+      "Tirbandlikda chorraha ichida tiqilib qolib, ko‘ndalang harakatga to‘sqinlik qilmaslik uchun",
+      "Faqat yonilg‘ini tejash uchun",
+      "Faqat signal bermaslik uchun",
+      "Bunday majburiyat yo‘q"
+    ],
+    correct: 0,
+    exp: "Chorrahada tirbandlik yuzaga kelganida unga kirib, boshqa yo‘nalishlardagi transportga xalaqit berish taqiqlanadi.",
+    signSvg: null
+  },
+  {
+    id: 55,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Chorrahadan o‘ngga burilish qaysi qatordan amalga oshiriladi?",
+    options: [
+      "Eng chap qatordan",
+      "Qatnov qismining eng o‘ng chetki holatidan (agar belgilar/chiziqlar boshqacha ko‘rsatmasa)",
+      "O‘rta chiziqdan",
+      "Qarama-qarshi qatordan"
+    ],
+    correct: 1,
+    exp: "O‘ngga burilish oldindan qatnov qismining eng o‘ng chetki holatini egallab bajariladi.",
+    signSvg: null
+  },
+  {
+    id: 56,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Ikki tomonlama harakatli yo‘lda chapga burilish yoki qayrilib olishdan oldin qanday holat egallanadi?",
+    options: [
+      "Eng o‘ng chetki holat",
+      "Shu yo‘nalishdagi qatnov qismining eng chap holati (yoki tramvay yo‘li bo‘lsa tegishli qoidaga muvofiq)",
+      "Piyodalar yo‘lkasi",
+      "Har qanday qator"
+    ],
+    correct: 1,
+    exp: "Chapga burilish yoki qayrilib olish uchun oldindan tegishli eng chap holat egallanishi kerak.",
+    signSvg: null
+  },
+  {
+    id: 57,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Aylanma harakat tashkil etilgan chorrahada ustuvorlik qanday belgilanadi?",
+    options: [
+      "O‘rnatilgan yo‘l belgilari va qoidalarga muvofiq",
+      "Har doim faqat chapga qarab",
+      "Faqat to‘xtab turib",
+      "Aylanma harakatda qoida yo‘q"
+    ],
+    correct: 0,
+    exp: "Aylanma harakatli chorrahalarda ustuvorlik o‘rnatilgan yo‘l belgilari va YHQ talablariga ko‘ra aniqlanadi.",
+    signSvg: null
+  },
+  {
+    id: 58,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Ko‘k fonli oq strelkali svetofor signali nimani bildiradi?",
+    options: [
+      "Svetofor buzg‘unchiligini",
+      "Harakat yo‘nalishi ko‘rsatilgan maxsus signalni",
+      "To‘xtash majburiyatini",
+      "Faqat piyodalar uchun"
+    ],
+    correct: 1,
+    exp: "Yo‘nalish ko‘rsatuvchi signallar muayyan harakat tartibini belgilaydi.",
+    signSvg: null
+  },
+  {
+    id: 59,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Svetofor ishlamayotgan (o‘chirilgan) bo‘lsa, chorraha qanday chorraha hisoblanadi?",
+    options: [
+      "Tartibga solinmagan chorraha",
+      "Yopiq chorraha",
+      "Faqat piyodalar zonasi",
+      "Avtomagistral"
+    ],
+    correct: 0,
+    exp: "Svetofor o‘chirilgan yoki sariq miltillovchi rejimda ishlasa, chorraha tartibga solinmagan hisoblanadi va belgilarga/qoidalarga qaraladi.",
+    signSvg: null
+  },
+  {
+    id: 60,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Tartibga solinmagan chorrahada ikkinchi darajali yo‘ldan harakatlanayotgan haydovchi kimlarga yo‘l berishi kerak?",
+    options: [
+      "Asosiy yo‘ldan yaqinlashayotgan transport vositalariga",
+      "Faqat velosipedchilarga",
+      "Faqat o‘ngdagi mashinalarga",
+      "Hech kimga"
+    ],
+    correct: 0,
+    exp: "Ikkinchi darajali yo‘ldan chiqayotgan haydovchi asosiy yo‘ldagi barcha transportga yo‘l berishi shart.",
+    signSvg: null
+  },
+  {
+    id: 61,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Chorrahadan o‘tayotganda piyodalar o‘tish joyidan o‘tayotgan piyodalarga nisbatan haydovchi nima qilishi kerak?",
+    options: [
+      "Ularga yo‘l berishi va ehtiyot choralarini ko‘rishi",
+      "Tezlikni oshirib o‘tib ketishi",
+      "Signal berib ularni haydashi",
+      "E’tibor bermasligi"
+    ],
+    correct: 0,
+    exp: "Burilishda yoki chorrahada piyodalar o‘tish joyidan o‘tayotgan piyodalarga yo‘l berish shart.",
+    signSvg: null
+  },
+  {
+    id: 62,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Tramvay bilan teng ahamiyatli sharoitda tramvay qanday ustuvorlikka ega bo‘ladi?",
+    options: [
+      "Ko‘p hollarda tramvay ustunlikka ega (qoidalarda ko‘rsatilgan istisnolardan tashqari)",
+      "Tramvay har doim oxirgi o‘tadi",
+      "Faqat tunda ustun",
+      "Faqat bo‘sh yo‘lda ustun"
+    ],
+    correct: 0,
+    exp: "Teng sharoitlarda tramvay ko‘pincha harakatlanish ustunligiga ega bo‘ladi.",
+    signSvg: null
+  },
+  {
+    id: 63,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Qayrilib olish qanday joylarda taqiqlanadi?",
+    options: [
+      "Keng ko‘chalarda",
+      "Piyodalar o‘tish joylarida, ko‘priklarda, temir yo‘l kesishmalarida va ko‘rinish 100 metrdan kam bo‘lgan joylarda",
+      "Bo‘sh maydonlarda",
+      "Kunduz kuni"
+    ],
+    correct: 1,
+    exp: "Ko‘rinish cheklangan joylarda, piyodalar o‘tish joylarida, ko‘priklarda va kesishmalarda qayrilib olish taqiqlanadi.",
+    signSvg: null
+  },
+  {
+    id: 64,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Asosiy yo‘l yo‘nalishi o‘zgarganda ustuvorlik qanday aniqlanadi?",
+    options: [
+      "«Asosiy yo‘l» belgisi bilan birga o‘rnatilgan qo‘shimcha yo‘nalish belgisiga ko‘ra",
+      "Faqat o‘ng qo‘l qoidasiga ko‘ra",
+      "Faqat tezlikka ko‘ra",
+      "Aniqlanmaydi"
+    ],
+    correct: 0,
+    exp: "Asosiy yo‘l yo‘nalishi o‘zgargan chorrahalarda qo‘shimcha belgida ko‘rsatilgan yo‘nalishdagi transport ustunlikka ega bo‘ladi.",
+    signSvg: null
+  },
+  {
+    id: 65,
+    topic: "YHQ — Svetofor va chorrahalar",
+    q: "Maxsus xizmat transporti (ko‘k yoki qizil-ko‘k miltillovchi chiroq va maxsus tovush signali yoqilgan holda) yaqinlashganda haydovchi nima qilishi kerak?",
+    options: [
+      "Unga yo‘l berishi (xavfsiz tarzda chetga chiqishi yoki to‘xtashi)",
+      "Oldida tezroq yurishi",
+      "E’tibor bermasligi",
+      "Eshikni ochib turishi"
+    ],
+    correct: 0,
+    exp: "Maxsus signal yoqilgan operativ transport vositasiga yo‘l berish qat’iy majburiy.",
+    signSvg: null
+  },
+
+  // --- 66-85: TO‘XTASH, TO‘XTAB TURISH VA QUVIB O‘TISH ---
+  {
+    id: 66,
+    topic: "YHQ — To‘xtash va to‘xtab turish",
+    q: "Piyodalar o‘tish joylarida va ulardan oldin qancha masofada to‘xtash taqiqlanadi?",
+    options: ["5 metrdan kam", "10 metrdan kam", "15 metrdan kam", "20 metrdan kam"],
+    correct: 1,
+    exp: "Piyodalar o‘tish joylarida va ulardan oldin 10 metrdan kam masofada to‘xtash taqiqlanadi.",
+    signSvg: null
+  },
+  {
+    id: 67,
+    topic: "YHQ — To‘xtash va to‘xtab turish",
+    q: "Transport vositasini qatnov qismining qaysi tomonida to‘xtatish yoki to‘xtab turishga ruxsat etiladi?",
+    options: [
+      "Harakat yo‘nalishi bo‘yicha o‘ng tomonda (belgilangan istisnolardan tashqari)",
+      "Faqat chap tomonda",
+      "Yo‘l o‘rtasida",
+      "Piyodalar yo‘lagida"
+    ],
+    correct: 0,
+    exp: "Odatda transport o‘ng tomonda, chetga yaqin holda to‘xtatiladi.",
+    signSvg: null
+  },
+  {
+    id: 68,
+    topic: "YHQ — To‘xtash va to‘xtab turish",
+    q: "Piyodalar yo‘lagida (trottuarda) transport vositasini qo‘yishga qachon ruxsat etiladi?",
+    options: [
+      "Faqat maxsus ruxsat beruvchi belgi yoki chiziqlar bo‘lganda (piyodalar o‘tishiga xalaqit bermagan holda)",
+      "Har doim xohlagan joyda",
+      "Faqat tushlik paytida",
+      "Hech qachon"
+    ],
+    correct: 0,
+    exp: "Trottuarda to‘xtab turish faqat maxsus belgi/chiziq bo‘lganda va piyodalar harakatiga to‘sqinlik qilmaganda mumkin.",
+    signSvg: null
+  },
+  {
+    id: 69,
+    topic: "YHQ — To‘xtash va to‘xtab turish",
+    q: "«To‘xtash» va «to‘xtab turish» o‘rtasidagi asosiy farq nimada?",
+    options: [
+      "To‘xtash — yo‘lovchi tushirish/chiqarish yoki yuk ortish/tushirish uchun qisqa vaqtga; to‘xtab turish — buning bilan bog‘liq bo‘lmagan uzoqroq to‘xtash",
+      "Farqi yo‘q",
+      "Faqat tungi vaqt farqi bor",
+      "Faqat yuk mashinalariga tegishli"
+    ],
+    correct: 0,
+    exp: "Yo‘lovchi/yuk bilan bog‘liq qisqa to‘xtash «to‘xtash», boshqa holatlardagi davomli to‘xtash «to‘xtab turish» hisoblanadi.",
+    signSvg: null
+  },
+  {
+    id: 70,
+    topic: "YHQ — To‘xtash va to‘xtab turish",
+    q: "Tramvay yo‘llarida transport vositasini to‘xtatish mumkinmi?",
+    options: [
+      "Yo‘q, tramvay harakatiga xalaqit beradigan holda tramvay yo‘llarida to‘xtash taqiqlanadi",
+      "Ha, har doim",
+      "Faqat yomg‘irda",
+      "Faqat shahar markazida"
+    ],
+    correct: 0,
+    exp: "Tramvay yo‘llarida to‘xtab turish va tramvayga xalaqit beruvchi to‘xtash taqiqlanadi.",
+    signSvg: null
+  },
+  {
+    id: 71,
+    topic: "YHQ — To‘xtash va to‘xtab turish",
+    q: "Ko‘priklar, estakadalar va tonnellarda to‘xtash mumkinmi?",
+    options: [
+      "Qoidada belgilangan hollardan tashqari, ko‘prik, estakada va tonnellarda to‘xtash taqiqlanadi",
+      "Ha, xohlagan joyda",
+      "Faqat tunda",
+      "Faqat yengil mashinalar uchun"
+    ],
+    correct: 0,
+    exp: "Ko‘prik, estakada va tonnellarda to‘xtash xavfsizlik nuqtai nazaridan taqiqlanadi.",
+    signSvg: null
+  },
+  {
+    id: 72,
+    topic: "YHQ — To‘xtash va to‘xtab turish",
+    q: "Chorraha kesishmasida va undan yaqin masofada to‘xtash qanday tartibda cheklanadi?",
+    options: [
+      "Kesishma va unga yaqin hududda (odatda 5 metrdan kam masofada) boshqa transportga to‘sqinlik qiladigan joyda to‘xtash taqiqlanadi",
+      "Chorraha markazida to‘xtash mumkin",
+      "Faqat chapga burilishda to‘xtash mumkin",
+      "Cheklov yo‘q"
+    ],
+    correct: 0,
+    exp: "Chorraha va uning yaqinida ko‘rinishni to‘sadigan yoki harakatga xalaqit beradigan to‘xtash taqiqlanadi.",
+    signSvg: null
+  },
+  {
+    id: 73,
+    topic: "YHQ — To‘xtash va to‘xtab turish",
+    q: "Tashqi yorug‘lik chiroqlari o‘chirilgan holda qorong‘ida to‘xtab turganda haydovchi nima qilishi kerak?",
+    options: [
+      "Gabarit chiroqlarini yoqishi (yoki ko‘rinish yetarli bo‘lmagan joyda boshqa ogohlantirish choralarini ko‘rishi)",
+      "Eshikni ochiq qoldirishi",
+      "Uzoqni yorituvchi chiroqni yoqib qoldirishi",
+      "Hech narsa qilmaydi"
+    ],
+    correct: 0,
+    exp: "Qorong‘i paytda yoki ko‘rinish yomon sharoitda to‘xtab turganda gabarit chiroqlari yoki tegishli yoritish ishlatiladi.",
+    signSvg: null
+  },
+  {
+    id: 74,
+    topic: "YHQ — To‘xtash va to‘xtab turish",
+    q: "Avtomobilni tashlab ketishdan oldin haydovchi nima qilishi shart?",
+    options: [
+      "Dvigatelni o‘chirish, to‘xtab turish tormozini (ruchnoy) tortish va o‘z-o‘zidan yurib ketmaslik choralarini ko‘rish",
+      "Faqat kalitni ichida qoldirish",
+      "Faqat signalni yoqish",
+      "Faqat oynani tushirish"
+    ],
+    correct: 0,
+    exp: "Haydovchi avtomobil o‘z-o‘zidan harakatlanib ketmasligi uchun barcha choralarni ko‘rishi shart.",
+    signSvg: null
+  },
+  {
+    id: 75,
+    topic: "YHQ — To‘xtash va to‘xtab turish",
+    q: "Temir yo‘l kesishmasiga qancha masofada to‘xtash yoki to‘xtab turish taqiqlanadi?",
+    options: ["10 metr", "20 metr", "50 metrdan kam masofada", "100 metr"],
+    correct: 2,
+    exp: "Temir yo‘l kesishmasigacha 50 metrdan kam masofada to‘xtash va to‘xtab turish taqiqlanadi.",
+    signSvg: null
+  },
+  {
+    id: 76,
+    topic: "YHQ — Quvib o‘tish",
+    q: "Quvib o‘tishni boshlashdan oldin haydovchi nimaga ishonch hosil qilishi kerak?",
+    options: [
+      "Qarama-qarshi harakatlanish uchun mo‘ljallangan tasma yetarli masofada bo‘shligiga va quvib o‘tish xavfsizligiga",
+      "Faqat orqadagi mashina signal berganiga",
+      "Faqat o‘ng chetdagi mashina to‘xtaganiga",
+      "Faqat ob-havo issiqligiga"
+    ],
+    correct: 0,
+    exp: "Quvib o‘tish faqat qarama-qarshi tasma bo‘shligi va xavfsizligi to‘liq ta’minlanganda boshlanadi.",
+    signSvg: null
+  },
+  {
+    id: 77,
+    topic: "YHQ — Quvib o‘tish",
+    q: "Qaysi joylarda quvib o‘tish taqiqlanadi?",
+    options: [
+      "Keng va ko‘rinish yaxshi bo‘lgan to‘g‘ri yo‘lda",
+      "Tartibga solinmagan chorrahalarda (asosiy yo‘ldan harakatlanishdan tashqari), piyodalar o‘tish joylarida va ko‘rinish cheklangan joylarda",
+      "Avtomagistralda bo‘sh qatorda",
+      "Kunduz kuni"
+    ],
+    correct: 1,
+    exp: "Piyodalar o‘tish joylarida, ko‘rinish cheklangan joylarda va taqiqlangan chorrahalarda quvib o‘tish man etiladi.",
+    signSvg: null
+  },
+  {
+    id: 78,
+    topic: "YHQ — Quvib o‘tish",
+    q: "Oldinda ketayotgan transport vositasi chapga burilish ishorasini bergan bo‘lsa, uni chapdan quvib o‘tish mumkinmi?",
+    options: [
+      "Yo‘q, bunday holatda chapdan quvib o‘tish taqiqlanadi",
+      "Ha, har doim",
+      "Faqat signal berib",
+      "Faqat mototsiklda"
+    ],
+    correct: 0,
+    exp: "Chapga burilish yoki qayrilib olish ishorasini bergan transportni chapdan quvib o‘tish xavfli va taqiqlanadi.",
+    signSvg: null
+  },
+  {
+    id: 79,
+    topic: "YHQ — Quvib o‘tish",
+    q: "Quvib o‘tilayotgan transport vositasining haydovchisiga nima taqiqlanadi?",
+    options: [
+      "O‘ngroqda harakatlanish",
+      "Quvib o‘tayotgan transportga xalaqit berish va tezlikni oshirish",
+      "Xavfsiz masofa saqlash",
+      "To‘g‘ri yurish"
+    ],
+    correct: 1,
+    exp: "Quvib o‘tilayotgan haydovchi tezlikni oshirmasligi va quvib o‘tishni qiyinlashtirmasligi kerak.",
+    signSvg: null
+  },
+  {
+    id: 80,
+    topic: "YHQ — Quvib o‘tish",
+    q: "Yo‘l chizig‘i yaxlit (tutashtirilgan) chiziq bilan ajratilgan bo‘lsa, uni kesib o‘tib quvib o‘tish mumkinmi?",
+    options: [
+      "Yo‘q, tutash chiziqni bosish va kesib o‘tish taqiqlanadi",
+      "Ha, agar mashina kam bo‘lsa",
+      "Faqat tunda",
+      "Faqat yengil mashinada"
+    ],
+    correct: 0,
+    exp: "Yaxlit (tutashtirilgan) chiziqni bosib o‘tish taqiqlanadi.",
+    signSvg: null
+  },
+  {
+    id: 81,
+    topic: "YHQ — Quvib o‘tish",
+    q: "Uzuk-uzuk chiziq bo‘lganda chiziqni kesib o‘tishga ruxsat etiladimi?",
+    options: [
+      "Ha, xavfsizlik sharti bilan qatorni almashtirish yoki quvib o‘tish mumkin",
+      "Yo‘q, hech qachon",
+      "Faqat velosipedlar uchun",
+      "Faqat dam olish kunlari"
+    ],
+    correct: 0,
+    exp: "Uzuk-uzuk chiziqni xavfsizlikka ishonch hosil qilgan holda kesib o‘tish mumkin.",
+    signSvg: null
+  },
+  {
+    id: 82,
+    topic: "YHQ — Quvib o‘tish",
+    q: "Temir yo‘l kesishmalarida va ulardan oldin qancha masofada quvib o‘tish taqiqlanadi?",
+    options: [
+      "Kesishmada va unga yaqinlashganda (odatda 100 metrdan kam masofada)",
+      "Faqat 5 metrda",
+      "Faqat poyezd ko‘ringanda",
+      "Taqiqlanmaydi"
+    ],
+    correct: 0,
+    exp: "Temir yo‘l kesishmalarida va ularga yaqin uchastkalarda quvib o‘tish taqiqlanadi.",
+    signSvg: null
+  },
+  {
+    id: 83,
+    topic: "YHQ — Quvib o‘tish",
+    q: "Piyodalar o‘tish joyida turgan yoki harakatlanayotgan piyoda oldida boshqa transport to‘xtagan bo‘lsa, haydovchi nima qilishi kerak?",
+    options: [
+      "Uning yonidan tez o‘tib ketishi",
+      "U ham to‘xtab, piyodalarga yo‘l berishi kerak",
+      "Faqat o‘ng qatorga chiqib signal berishi",
+      "Hech narsa qilmaydi"
+    ],
+    correct: 1,
+    exp: "O‘tish joyi oldida to‘xtagan transport yonidan o‘tayotgan haydovchi ham piyodaga yo‘l berish uchun to‘xtashi shart.",
+    signSvg: null
+  },
+  {
+    id: 84,
+    topic: "YHQ — Quvib o‘tish",
+    q: "Tumanli yoki ko‘rinish yomon bo‘lgan sharoitda quvib o‘tish tavsiya etiladimi?",
+    options: [
+      "Ko‘rinish yetarli bo‘lmaganda quvib o‘tish xavfli va taqiqlangan holatlarga kiradi",
+      "Ha, tezroq o‘tib ketish uchun",
+      "Faqat uzoq chiroqni yoqib",
+      "Faqat signal bilan"
+    ],
+    correct: 0,
+    exp: "Ko‘rinish yomon sharoitda qarama-qarshi harakatni to‘g‘ri baholash qiyin bo‘lgani uchun quvib o‘tish xavfli.",
+    signSvg: null
+  },
+  {
+    id: 85,
+    topic: "YHQ — Quvib o‘tish",
+    q: "Quvib o‘tishni tugatgandan keyin haydovchi o‘z harakat tasmasi tomon qachon qaytishi kerak?",
+    options: [
+      "Quvib o‘tilayotgan transportga xalaqit bermaydigan xavfsiz masofa paydo bo‘lganda",
+      "Darhol 1 metr oldinda",
+      "Faqat chiroq o‘chirilganda",
+      "Qaytish shart emas"
+    ],
+    correct: 0,
+    exp: "Quvib o‘tilgan transportga xalaqit bermaydigan xavfsiz masofada o‘z tasmaga qaytiladi.",
+    signSvg: null
+  },
+
+  // --- 86-100: PIYODALAR, XAVFSIZLIK KAMARI VA UMUMIY QOIDALAR ---
+  {
+    id: 86,
+    topic: "YHQ — Piyodalar va xavfsizlik",
+    q: "Piyodalar qayerdan harakatlanishi kerak?",
+    options: [
+      "Trotuar yoki piyodalar yo‘lkasidan (ular bo‘lmasa, yo‘l yoqasidan)",
+      "Faqat qatnov qismining o‘rtasidan",
+      "Faqat velosiped yo‘lidan",
+      "Xohlagan joydan"
+    ],
+    correct: 0,
+    exp: "Piyodalar trotuar yoki piyodalar yo‘lkasidan, ular yo‘q bo‘lsa yo‘l yoqasidan yuradi.",
+    signSvg: null
+  },
+  {
+    id: 87,
+    topic: "YHQ — Piyodalar va xavfsizlik",
+    q: "Piyodalar yo‘lning qatnov qismini qayerdan kesib o‘tishi kerak?",
+    options: [
+      "Piyodalar o‘tish joylaridan (yerusti yoki yerosti), ular bo‘lmasa chorrahalarda trotuar chiziqlari bo‘ylab",
+      "Har qanday joyda diagonal holda",
+      "Faqat mashinalar orasidan",
+      "Ko‘prik ustidan"
+    ],
+    correct: 0,
+    exp: "Piyodalar belgilangan o‘tish joylaridan yoki chorrahalarda belgilangan tartibda kesib o‘tadi.",
+    signSvg: null
+  },
+  {
+    id: 88,
+    topic: "YHQ — Piyodalar va xavfsizlik",
+    q: "Harakatlanayotgan transport vositasida xavfsizlik kamaridan foydalanish majburiymi?",
+    options: [
+      "Ha, haydovchi va yo‘lovchilar (kamardan foydalanish nazarda tutilgan joylarda) xavfsizlik kamarini taqishi shart",
+      "Faqat shahar tashqarisida",
+      "Faqat haydovchi uchun",
+      "Ixtiyoriy"
+    ],
+    correct: 0,
+    exp: "Xavfsizlik kamari bilan jihozlangan transport vositasida kamar taqish xavfsizlik uchun majburiy.",
+    signSvg: null
+  },
+  {
+    id: 89,
+    topic: "YHQ — Piyodalar va xavfsizlik",
+    q: "Transport vositasini boshqarish vaqtida telefondan qanday holatda foydalanish mumkin?",
+    options: [
+      "Qo‘lni band qilmaydigan qurilmalar (masalan, quloqchin yoki hands-free) yordamida, xavfsizlikni buzmagan holda",
+      "Qo‘lda ushlab gaplashish orqali",
+      "Yozishma yozib",
+      "Har qanday holatda mumkin"
+    ],
+    correct: 0,
+    exp: "Haydovchining qo‘lini band qiladigan holda telefondan foydalanish taqiqlanadi.",
+    signSvg: null
+  },
+  {
+    id: 90,
+    topic: "YHQ — Piyodalar va xavfsizlik",
+    q: "Alkogol, giyohvandlik yoki boshqa mastlik holatida transport vositasini boshqarish mumkinmi?",
+    options: [
+      "Qat’iyan taqiqlanadi",
+      "Faqat oz miqdorda bo‘lsa",
+      "Faqat tungi vaqtda",
+      "Faqat bo‘sh yo‘lda"
+    ],
+    correct: 0,
+    exp: "Mastlik holatida transport vositasini boshqarish qat’iyan taqiqlanadi.",
+    signSvg: null
+  },
+  {
+    id: 91,
+    topic: "YHQ — Piyodalar va xavfsizlik",
+    q: "Yo‘l-transport hodisasi (YTH) sodir bo‘lganda haydovchining birinchi harakati qanday bo‘lishi kerak?",
+    options: [
+      "Darhol to‘xtash, avariya ishoralarini yoqish, jabrlanganlarga yordam berish va tegishli xizmatlarga xabar berish",
+      "Hodisa joyidan ketib qolish",
+      "Avtomobilni boshqa joyga ko‘chirib qo‘yish",
+      "Hech kimga aytmaslik"
+    ],
+    correct: 0,
+    exp: "YTHda to‘xtash, xavfsizlikni ta’minlash, birinchi yordam ko‘rsatish va tegishli organlarga xabar berish zarur.",
+    signSvg: null
+  },
+  {
+    id: 92,
+    topic: "YHQ — Piyodalar va xavfsizlik",
+    q: "Avariya to‘xtash belgisi (uchburchak) qanday vaziyatlarda qo‘yiladi?",
+    options: [
+      "Majburiy to‘xtash yoki YTH sodir bo‘lganda boshqa haydovchilarni ogohlantirish uchun",
+      "Faqat mashinani yuvishda",
+      "Faqat parkovkada",
+      "Faqat bezak uchun"
+    ],
+    correct: 0,
+    exp: "Avariya ishorasi va uchburchak belgi boshqa haydovchilarni xavfdan ogohlantirish uchun qo‘llaniladi.",
+    signSvg: null
+  },
+  {
+    id: 93,
+    topic: "YHQ — Piyodalar va xavfsizlik",
+    q: "Aholi punktlarida avariya to‘xtash belgisi odatda to‘xtagan transportdan qancha masofada o‘rnatiladi?",
+    options: ["Kamida 15 metr", "Kamida 30 metr", "Kamida 50 metr", "5 metr"],
+    correct: 0,
+    exp: "Aholi punktlarida avariya to‘xtash belgisi transport vositasidan kamida 15 metr masofada qo‘yiladi.",
+    signSvg: null
+  },
+  {
+    id: 94,
+    topic: "YHQ — Piyodalar va xavfsizlik",
+    q: "Aholi punktlaridan tashqarida avariya to‘xtash belgisi odatda qancha masofada o‘rnatiladi?",
+    options: ["Kamida 15 metr", "Kamida 30 metr", "Kamida 50 metr", "10 metr"],
+    correct: 1,
+    exp: "Aholi punktlaridan tashqarida avariya to‘xtash belgisi kamida 30 metr masofada o‘rnatiladi.",
+    signSvg: null
+  },
+  {
+    id: 95,
+    topic: "YHQ — Piyodalar va xavfsizlik",
+    q: "Temir yo‘l kesishmasidan o‘tishda shlagbaum yopiq yoki qizil signal yonib turgan bo‘lsa, haydovchi nima qilishi kerak?",
+    options: [
+      "Stop-chiziq yoki shlagbaum oldida to‘xtashi kerak",
+      "Tez o‘tib ketishi kerak",
+      "Faqat signal berib o‘tishi kerak",
+      "Yonidan aylanib o‘tishi kerak"
+    ],
+    correct: 0,
+    exp: "Temir yo‘l kesishmasidan o‘tish taqiqlangan ishora yoki shlagbaum yopiq bo‘lganda to‘xtash qat’iy shart.",
+    signSvg: null
+  },
+  {
+    id: 96,
+    topic: "YHQ — Piyodalar va xavfsizlik",
+    q: "Velosipedchilar yo‘lda harakatlanayotganda qanday qoidaga rioya qilishi kerak?",
+    options: [
+      "Velosiped yo‘lkasidan, u bo‘lmasa qatnov qismining eng o‘ng chetidan (qoidalarda belgilangan tartibda)",
+      "Qatnov qismining o‘rtasidan",
+      "Faqat piyodalarni itarib",
+      "Qarama-qarshi oqimda"
+    ],
+    correct: 0,
+    exp: "Velosipedchilar imkon qadar velosiped yo‘lkasidan yoki belgilangan chetki qismdan harakatlanadi.",
+    signSvg: null
+  },
+  {
+    id: 97,
+    topic: "YHQ — Piyodalar va xavfsizlik",
+    q: "Yuk tashishda yuk transport vositasining ko‘rinishini yoki boshqaruvini cheklashi mumkinmi?",
+    options: [
+      "Yo‘q, yuk haydovchining ko‘rishini to‘smasligi va muvozanat/boshqaruvga xalaqit bermasligi kerak",
+      "Ha, agar tez yurilsa",
+      "Faqat qisqa masofada",
+      "Farqi yo‘q"
+    ],
+    correct: 0,
+    exp: "Yuk xavfsiz mahkamlangan bo‘lishi, ko‘rinishni cheklamasligi va barqarorlikni buzmasligi shart.",
+    signSvg: null
+  },
+  {
+    id: 98,
+    topic: "YHQ — Piyodalar va xavfsizlik",
+    q: "Shahar ichida jamoat transporti (avtobus, trolleybus) belgilangan bekatdan qo‘zg‘alayotganda haydovchilar nima qilishi kerak?",
+    options: [
+      "Ularga yo‘l berishi kerak",
+      "Yo‘lini to‘sib o‘tishi kerak",
+      "Signal berib shoshirishi kerak",
+      "E’tibor bermasligi kerak"
+    ],
+    correct: 0,
+    exp: "Aholi punktlarida belgilangan bekatdan harakatlanayotgan jamoat transportiga yo‘l berish qoidasi amal qiladi.",
+    signSvg: null
+  },
+  {
+    id: 99,
+    topic: "YHQ — Piyodalar va xavfsizlik",
+    q: "Bolalarni avtomobilda tashishda nima hisobga olinadi?",
+    options: [
+      "Bolaning yoshi va bo‘yiga mos ushlab turuvchi qurilma yoki xavfsizlik kamari hamda tegishli qoidalar",
+      "Faqat oynani ochiq qo‘yish",
+      "Faqat old o‘rindiqda qo‘lda ushlash",
+      "Hech qanday talab yo‘q"
+    ],
+    correct: 0,
+    exp: "Bolalarni tashishda xavfsizlik talablari va maxsus tutib turuvchi vositalardan foydalanish muhim.",
+    signSvg: null
+  },
+  {
+    id: 100,
+    topic: "YHQ — Piyodalar va xavfsizlik",
+    q: "Yo‘l harakati qoidalariga rioya qilishning asosiy maqsadi nima?",
+    options: [
+      "Inson hayoti va sog‘lig‘ini saqlash, yo‘l-transport hodisalarining oldini olish va harakatning tartibli, xavfsiz kechishini ta’minlash",
+      "Faqat jarimalarni ko‘paytirish",
+      "Faqat tez yurish",
+      "Yo‘llarni bo‘sh tutish"
+    ],
+    correct: 0,
+    exp: "YHQning asosiy maqsadi haydovchilar, yo‘lovchilar va piyodalarning xavfsizligini ta’minlashdir.",
+    signSvg: null
+  }
+];
